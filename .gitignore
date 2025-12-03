@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
@@ -38,5 +37,3 @@ prisma/migrations/
 coverage/
 .nyc_output/
 
-# Docker
-.dockerignore

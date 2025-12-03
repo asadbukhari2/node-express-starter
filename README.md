@@ -133,6 +133,21 @@ Production mode:
 npm start
 ```
 
+The server will start on port 3000 (by default).
+
+**Important URLs:**
+
+- **API Base**: http://localhost:3000/api
+- **API Documentation (Swagger)**: http://localhost:3000/api-docs
+- **Health Check**: http://localhost:3000/api/health
+
+### Test Credentials
+
+After running the seed command, you can use these credentials:
+
+- **Admin**: `admin@example.com` / `Admin123!`
+- **User**: `user@example.com` / `User123!`
+
 ### Docker
 
 Run with Docker Compose:
@@ -140,6 +155,26 @@ Run with Docker Compose:
 ```bash
 docker-compose up -d
 ```
+
+## API Documentation
+
+### Interactive API Docs (Swagger UI)
+
+Once the server is running, visit **http://localhost:3000/api-docs** to access the interactive Swagger UI documentation where you can:
+
+- Browse all available endpoints
+- Test API requests directly from the browser
+- See request/response schemas
+- Authenticate using JWT tokens
+
+### Testing the API
+
+See the [API_TESTING_GUIDE.md](./API_TESTING_GUIDE.md) for comprehensive testing instructions including:
+
+- Example requests and responses for all endpoints
+- Authentication workflow
+- CURL commands
+- Error handling examples
 
 ## API Endpoints
 
@@ -149,27 +184,34 @@ docker-compose up -d
 - `POST /api/auth/login` - Login user
 - `POST /api/auth/refresh` - Refresh access token
 - `POST /api/auth/logout` - Logout user
+- `POST /api/auth/change-password` - Change password (protected)
+- `GET /api/auth/profile` - Get user profile (protected)
 
 ### Users
 
-- `GET /api/users` - Get all users (protected)
+- `GET /api/users` - Get all users (Admin only)
 - `GET /api/users/:id` - Get user by ID (protected)
+- `POST /api/users` - Create user (Admin only)
 - `PUT /api/users/:id` - Update user (protected)
-- `DELETE /api/users/:id` - Delete user (protected)
+- `DELETE /api/users/:id` - Delete user (Admin only)
+- `POST /api/users/:id/roles` - Assign role (Admin only)
+- `DELETE /api/users/:id/roles` - Revoke role (Admin only)
 
 ### Roles
 
-- `GET /api/roles` - Get all roles (protected)
-- `POST /api/roles` - Create role (protected)
-- `GET /api/roles/:id` - Get role by ID (protected)
-- `PUT /api/roles/:id` - Update role (protected)
-- `DELETE /api/roles/:id` - Delete role (protected)
+- `GET /api/roles` - Get all roles (Admin only)
+- `POST /api/roles` - Create role (Admin only)
+- `GET /api/roles/:id` - Get role by ID (Admin only)
+- `PUT /api/roles/:id` - Update role (Admin only)
+- `DELETE /api/roles/:id` - Delete role (Admin only)
+- `POST /api/roles/:id/permissions` - Assign permission (Admin only)
+- `DELETE /api/roles/:id/permissions` - Revoke permission (Admin only)
 
 ### Permissions
 
-- `GET /api/permissions` - Get all permissions (protected)
-- `POST /api/permissions` - Create permission (protected)
-- `GET /api/permissions/:id` - Get permission by ID (protected)
+- `GET /api/permissions` - Get all permissions (Admin only)
+- `POST /api/permissions` - Create permission (Admin only)
+- `GET /api/permissions/:id` - Get permission by ID (Admin only)
 - `PUT /api/permissions/:id` - Update permission (protected)
 - `DELETE /api/permissions/:id` - Delete permission (protected)
 
