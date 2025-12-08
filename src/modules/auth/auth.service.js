@@ -1,5 +1,12 @@
 const prisma = require("../../core/database/prisma");
-const { hashPassword, verifyPassword } = require("../../core/utils/password");
+const {
+  hashPassword,
+  verifyPassword,
+  sendEmail,
+  generateFourDigitCode,
+  generateUniqueUserName,
+  OtpExpirAt,
+} = require("../../core/utils/password");
 const {
   generateAccessToken,
   generateRefreshToken,
@@ -7,7 +14,6 @@ const {
 } = require("../../core/utils/jwt");
 const { eventBus, EVENTS } = require("../../core/events/eventBus");
 const logger = require("../../core/utils/logger");
-
 /**
  * Auth Service - handles authentication business logic
  */
@@ -17,14 +23,11 @@ class AuthService {
    */
   async register(data) {
     const { email, username, password, firstName, lastName } = data;
-
-    // Check if user already exists
     const existingUser = await prisma.user.findFirst({
       where: {
         OR: [{ email }, { username }],
       },
     });
-
     if (existingUser) {
       if (existingUser.email === email) {
         throw new Error("Email already registered");
@@ -34,17 +37,28 @@ class AuthService {
       }
     }
 
-    // Hash password
     const hashedPassword = await hashPassword(password);
+    const code = generateFourDigitCode().toString();
+    const expireAt = OtpExpirAt();
+    const uniqueUserName = await generateUniqueUserName(firstName);
+    console.log("uniqueUserName ===>>>", uniqueUserName);
+    const mailPayload = {
+      to: email,
+      subject: "Email Verification Code",
+      template: `<h1>Welcome to the cherry Gifting App: ${code}</h1>`,
+    };
 
-    // Create user
+    await sendEmail(mailPayload);
+
     const user = await prisma.user.create({
       data: {
         email,
-        username,
+        username: uniqueUserName,
         password: hashedPassword,
         firstName,
         lastName,
+        otpCode: code,
+        OtpExpiryTime: expireAt,
       },
       select: {
         id: true,
