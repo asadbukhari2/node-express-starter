@@ -43,6 +43,13 @@ const config = {
     errorFile: process.env.LOG_ERROR_FILE || "logs/error.log",
   },
 
+  mailerEnv: {
+    host: process.env.MAIL_HOST,
+    port: process.env.MAIL_PORT,
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS,
+  },
+
   // Future Kafka Configuration
   // kafka: {
   //   brokers: process.env.KAFKA_BROKERS

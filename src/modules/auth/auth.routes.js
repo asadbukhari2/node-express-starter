@@ -7,6 +7,7 @@ const {
   loginSchema,
   refreshTokenSchema,
   changePasswordSchema,
+  forgetPasswordSchema,
 } = require("./auth.dto");
 
 const router = express.Router();
@@ -232,6 +233,13 @@ router.post(
   "/logout",
   validate(refreshTokenSchema),
   authController.logout.bind(authController)
+);
+
+// Forget Password
+router.post(
+  "/forget-password",
+  validate(forgetPasswordSchema),
+  authController.forgetPassword.bind(authController)
 );
 
 /**

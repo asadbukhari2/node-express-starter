@@ -81,13 +81,13 @@ passport.use(
         // Find user by ID from token payload
         const user = await prisma.user.findUnique({
           where: { id: payload.id },
-          include: {
-            userRoles: {
-              include: {
-                role: true,
-              },
-            },
-          },
+          // include: {
+          //   userRoles: {
+          //     include: {
+          //       role: true,
+          //     },
+          //   },
+          // },
           select: {
             id: true,
             email: true,
@@ -95,7 +95,11 @@ passport.use(
             firstName: true,
             lastName: true,
             isActive: true,
-            userRoles: true,
+            userRoles: {
+              include: {
+                role: true,
+              },
+            },
           },
         });
 
