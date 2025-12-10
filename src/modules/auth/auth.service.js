@@ -45,7 +45,8 @@ class AuthService {
     const mailPayload = {
       to: email,
       subject: "Email Verification Code",
-      template: `<h1>Welcome to the cherry Gifting App: ${code}</h1>`,
+      template: `<h1>Welcome to the cherry Gifting App.</h1>
+      <h3> Your verification code is  ${code}</h3>`,
     };
 
     await sendEmail(mailPayload);
@@ -213,7 +214,6 @@ class AuthService {
     const deleted = await prisma.refreshToken.deleteMany({
       where: { token: refreshToken },
     });
-
     if (deleted.count === 0) {
       throw new Error("Refresh token not found");
     }
@@ -221,6 +221,22 @@ class AuthService {
     logger.info("User logged out");
 
     return { message: "Logged out successfully" };
+  }
+
+  /**Forget Password
+   */
+  async forgetPassword(email) {
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user) {
+      return { message: "User does not exist." };
+    }
+
+    return {
+      message: "Forget Password successfully",
+    };
   }
 
   /**

@@ -35,6 +35,12 @@ const loginSchema = z.object({
   }),
 });
 
+const forgetPasswordSchema = z.object({
+  body: z.object({
+    email: z.string().email("Invalid Emial Address"),
+  }),
+});
+
 /**
  * Refresh Token DTO
  */
@@ -64,4 +70,5 @@ module.exports = {
   loginSchema,
   refreshTokenSchema,
   changePasswordSchema,
+  forgetPasswordSchema,
 };

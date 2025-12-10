@@ -100,6 +100,24 @@ class AuthController {
     }
   }
 
+  // Forget Password
+  async forgetPassword(req, res, next) {
+    try {
+      const { email } = req.body;
+      console.log("Forget Api Started ===>>>");
+      const result = await authService.forgetPassword(email);
+      console.log("Forget Api Ended Here ===>>>");
+
+      res.status(200).json({
+        success: true,
+        message: result.message,
+      });
+    } catch (error) {
+      logger.error("Logout error:", error);
+      next(error);
+    }
+  }
+
   /**
    * Change password
    */
@@ -139,7 +157,6 @@ class AuthController {
   async getProfile(req, res, next) {
     try {
       const user = req.user;
-
       res.status(200).json({
         success: true,
         data: { user },
